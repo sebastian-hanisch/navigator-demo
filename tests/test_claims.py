@@ -107,10 +107,11 @@ def test_status_und_vorschlaege_wie_in_der_readme(eng):
         assert q in C.VERWORFENE_BEISPIELE and V.status(eng.maschine.suche(q)) == V.STATUS_WOERTER, q
     assert "Pünktlichkeit im Busverkehr" in C.VERWORFENE_BEISPIELE and "Pünktlichkeit im Busverkehr" not in C.PRESETS
     adr = [eng.index["knoten"][t["i"]]["u"] for t in eng.maschine.suche("Pünktlichkeit im Busverkehr", limit=5)]
-    assert not any("taktfahrplan" in u or "bunching-demo" in u for u in adr)  # das Ziel des früheren Beispiels steht nicht mehr unter den ersten fünf
+    # ob das Ziel unter den ersten fünf steht, hängt vom Stand des Index ab (ohne die Linie Ursachenzuschreibung nein, mit ihr Rang 4 und 5); belegt bleibt: Rang 1 ist ein anderes Verfahren
+    assert "taktfahrplan" not in adr[0] and "bunching-demo" not in adr[0]
     assert "Wie viele Mitarbeiter pro Schicht" in C.PRESETS and "Wie viele Mitarbeiter pro Schicht" not in C.VERWORFENE_BEISPIELE
     assert "meldet sie „Ihre Wörter kommen vor“" in README and "Synonyme vom 2026-11-06 haben das behoben" in README
-    assert "hat sein Ziel seit den Änderungen vom 2026-11-06 nicht mehr unter den ersten fünf" in README
+    assert "ob es dort steht, hängt vom Stand des Index ab" in README and "findet das Wort „Busverkehr“ in Einträgen zu ganz anderen Verfahren, auch auf Rang 1" in README
     # Vorschläge: höchstens drei, nur Linien mit Baum, unter 40 % der besten Linie nicht
     assert C.MAX_VORSCHLAEGE == 3 and ns.RELATIV_VORSCHLAG == 0.4
     assert "höchstens drei" in README and "unter 40 % des Werts der besten" in README

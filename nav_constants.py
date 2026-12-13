@@ -38,8 +38,8 @@ DEMO_HOST_ANFANG = "sebastianhanisch-"
 
 # Beispielanfragen (Schnellstart). Keine stammt aus dem Auswertungsset des Website-Repos. Jede hat ein erwartetes Ziel, das ein Test unter
 # den ersten fünf Treffern verlangt. Vier Kandidaten stehen nicht hier: „Zwei Messreihen vergleichen“, „Lieferungen bündeln“ und „Stau vermeiden“ fanden
-# beim Probelauf am 2026-11-05 nichts Passendes, „Pünktlichkeit im Busverkehr“ hat sein Ziel nach den Änderungen vom 2026-11-06 nicht mehr unter den ersten
-# fünf. Sie sind Lücken der Suche, keine Beispiele. „Wie viele Mitarbeiter pro Schicht“ fand am 2026-11-05 nichts und ist seit den Synonymen vom 2026-11-06 ein Beispiel.
+# beim Probelauf am 2026-11-05 nichts Passendes, „Pünktlichkeit im Busverkehr“ liefert auf Rang 1 ein anderes Verfahren; ob das Ziel unter den ersten fünf steht,
+# hängt vom Stand des Index ab (06.11.: nein; Index mit der Linie Ursachenzuschreibung, 29.11.: Rang 4 und 5). Alle vier bleiben aus dem Schnellstart heraus. „Wie viele Mitarbeiter pro Schicht“ fand am 2026-11-05 nichts und ist seit den Synonymen vom 2026-11-06 ein Beispiel.
 PRESETS = {
     "Welche Maschine zuerst": {"q": "Welche Maschine zuerst"},
     "Sitzplätze fair verteilen": {"q": "Sitzplätze fair verteilen"},
