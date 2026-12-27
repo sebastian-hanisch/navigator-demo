@@ -111,9 +111,30 @@ def test_status_und_vorschlaege_wie_in_der_readme(eng):
     assert "taktfahrplan" not in adr[0] and "bunching-demo" not in adr[0]
     assert "Wie viele Mitarbeiter pro Schicht" in C.PRESETS and "Wie viele Mitarbeiter pro Schicht" not in C.VERWORFENE_BEISPIELE
     assert "meldet sie „Ihre Wörter kommen vor“" in README and "Synonyme vom 2026-11-06 haben das behoben" in README
-    assert "ob es dort steht, hängt vom Stand des Index ab" in README and "findet das Wort „Busverkehr“ in Einträgen zu ganz anderen Verfahren, auch auf Rang 1" in README
+    assert "ob es dort steht, hängt vom Stand des Index ab" in README and "enthält kein Eintrag das Wort „Busverkehr“" in README
     # Vorschläge: höchstens drei, nur Linien mit Baum, unter 40 % der besten Linie nicht
     assert C.MAX_VORSCHLAEGE == 3 and ns.RELATIV_VORSCHLAG == 0.4
     assert "höchstens drei" in README and "unter 40 % des Werts der besten" in README
     assert all(baum["knoten"][baum["wurzel"]]["art"] == "frage" for _, _, baum in E.vorschlaege(eng, "Prognose"))
     assert "als ganzes Wort in ihm steht" in README and "Wortanfänge und Wortteile zählen dafür nicht" in README
+
+
+def test_toru_findet_eintraege_zum_torus_und_keine_touren(eng):
+    treffer = eng.maschine.suche("Toru", limit=400)
+    assert treffer and all(t["grund"] == ["toru"] for t in treffer)
+    assert "„Toru“ statt „Tour“ führt nicht zu den Touren" in README and "findet nichts." not in README
+
+
+def test_kein_eintrag_enthaelt_busverkehr(eng):
+    felder = " ".join(str(k.get(f, "")) for k in eng.index["knoten"] for f in ("t", "d", "b", "l", "f"))
+    assert "busverkehr" not in felder.lower()
+    woerter = {w for w, _ in eng.maschine.aehnlich(ns.stem("busverkehr"))}
+    assert {"verkehr", "zugverkehr"} <= woerter
+
+
+def test_die_synonymliste_greift_nicht_ohne_ein_wort_im_index(eng):
+    """Grenze des Suchkerns (nav_search.py ist eine Kopie aus dem Website-Repo): ohne ein bekanntes Wort endet die Suche vor der Liste."""
+    bekannt = {w for gruppe in eng.maschine.synonyme for wendung in gruppe for w in wendung}
+    for wort in ("Forecast", "Bestenliste"):
+        assert ns.stem(ns.norm(wort)) in bekannt and eng.maschine.suche(wort) == []
+    assert "„Forecast“ oder „Bestenliste“ allein finden nichts" in README

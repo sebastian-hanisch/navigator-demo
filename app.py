@@ -221,7 +221,7 @@ with st.expander("🔧 So sucht der Navigator"):
 - **Wörter vergleichen.** Ihre Anfrage wird in Wörter zerlegt (ohne Füllwörter wie „wie“, „eine“). Jedes Wort zählt umso mehr, je seltener es auf
   der Website vorkommt; ein Treffer im Titel wiegt stärker als einer im Text (Gewicht 3 gegen 1, danach dämpft die BM25-Formel).
 - **Endungen und Tippfehler.** „planen“ und „Planung“ gelten als dasselbe Wort, ebenso Einzahl und Mehrzahl; „Dijkstraa“ findet Dijkstra.
-  Tippfehler verzeiht die Suche erst bei Wörtern ab fünf Buchstaben; „Toru“ statt „Tour“ findet nichts.
+  Tippfehler verzeiht die Suche erst bei Wörtern ab fünf Buchstaben; „Toru“ statt „Tour“ führt nicht zu den Touren.
   Wortanfänge (ab vier Buchstaben) und Wortteile in Zusammensetzungen (ab fünf) zählen mit, aber weniger als das ganze Wort.
 - **Gleichbedeutende Wendungen.** Eine von Hand gepflegte Liste verbindet Alltagswörter mit Fachwörtern („vorhersagen“ mit „Prognose“). Sie
   erweitert die Suche, ersetzt sie nicht; das steht auf der Karte als „über eine gleichbedeutende Wendung“.
@@ -237,7 +237,8 @@ with st.expander("🚧 Wo die Annahmen enden"):
 - **Wörter, kein Verstehen.** Die Suche findet, was dieselben oder ähnliche Wörter enthält. „Wörter kommen vor“ heißt nicht „passt zu Ihrem
   Problem“. Bei Anfragen in ganz anderen Wörtern als denen der Website findet sie nichts oder Falsches.
 - **Lücken der Synonymliste.** Was nicht auf der Liste steht, wird nicht verbunden. Der Navigator sagt dann „nichts Passendes“ oder zeigt
-  Treffer, die nur einen Teil der Wörter enthalten.
+  Treffer, die nur einen Teil der Wörter enthalten. Kommt kein Wort der Anfrage (auch kein ähnliches) im Index vor,
+  wird die Liste gar nicht erst angesehen.
 - **Die Reihenfolge ist keine Empfehlung.** Ganz oben steht, was die Wörter am besten trifft, nicht, was für Sie am nützlichsten ist.
 - **Die Fragen gehören den Linien.** Ein Entscheidungsbaum gilt für seine Linie und nennt nur Demos dieser Linie. Die Vorschläge im Tab
   „Fragen“ kommen aus den Linien, zu denen die Suche passt; sie sind so gut wie diese Treffer und können danebenliegen.
